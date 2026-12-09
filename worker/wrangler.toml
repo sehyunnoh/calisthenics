@@ -2,9 +2,11 @@ name = "calisthenics-push"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
 
-# 매시 정각에 실행 (각 구독자의 현지 시각이 18~21시일 때만 실제로 푸시를 보냄)
+# 리마인더 비활성화: cron 을 비워 정기 푸시 실행을 멈춤.
+# 다시 켜려면 아래 줄을 crons = ["0 * * * *"] 로 되돌리고 재배포
+# (매시 정각 실행, 각 구독자의 현지 시각이 18~21시일 때만 실제로 푸시를 보냄)
 [triggers]
-crons = ["0 * * * *"]
+crons = []
 
 [[kv_namespaces]]
 binding = "SUBS"
